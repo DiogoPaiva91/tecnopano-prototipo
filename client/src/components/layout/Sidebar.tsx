@@ -33,13 +33,8 @@ export function Sidebar() {
 
   return (
     <div className="h-screen w-64 bg-sidebar border-r border-sidebar-border flex flex-col fixed left-0 top-0 z-50">
-      <div className="p-6 border-b border-sidebar-border flex justify-center">
-        <div className="bg-zinc-900 w-full p-4 rounded-xl shadow-inner border border-zinc-800 flex justify-center items-center relative overflow-hidden group">
-          <div className="absolute inset-0 bg-gradient-to-br from-zinc-800 to-zinc-950 opacity-100"></div>
-          {/* Subtle red glow on hover */}
-          <div className="absolute -inset-1 bg-gradient-to-r from-primary/20 to-transparent opacity-0 group-hover:opacity-100 blur transition-opacity duration-500"></div>
-          <img src="/src/assets/logo.png" alt="Tecnopano" className="w-40 h-auto relative z-10 transition-transform duration-300 group-hover:scale-105" />
-        </div>
+      <div className="py-6 border-b border-sidebar-border flex justify-center bg-zinc-950 items-center">
+        <img src="/src/assets/logo.png" alt="Tecnopano" className="w-40 h-auto" />
       </div>
 
       <nav className="flex-1 p-4 space-y-1 overflow-y-auto custom-scrollbar">
