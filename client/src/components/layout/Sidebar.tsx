@@ -43,14 +43,17 @@ export function Sidebar() {
             <Link key={item.href} href={item.href}>
               <div
                 className={cn(
-                  "flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-md transition-all cursor-pointer",
+                  "flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-md transition-all cursor-pointer relative overflow-hidden",
                   isActive
                     ? "bg-gradient-to-r from-[#FF073A] to-[#B20028] text-white shadow-md"
                     : "text-sidebar-foreground hover:bg-gradient-to-r hover:from-[#FF073A] hover:to-[#B20028] hover:text-white"
                 )}
               >
-                <item.icon className={cn("h-5 w-5", isActive ? "text-white" : "text-muted-foreground group-hover:text-white")} />
-                {item.label}
+                {isActive && (
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-shimmer" />
+                )}
+                <item.icon className={cn("h-5 w-5 relative z-10", isActive ? "text-white" : "text-muted-foreground group-hover:text-white")} />
+                <span className="relative z-10">{item.label}</span>
               </div>
             </Link>
           );
