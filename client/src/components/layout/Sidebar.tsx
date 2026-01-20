@@ -36,7 +36,7 @@ export function Sidebar() {
       <div className="py-6 border-b border-sidebar-border flex justify-center items-center bg-[#2e2e2e]">
         <img src="/src/assets/logo.png" alt="Tecnopano" className="w-40 h-auto" />
       </div>
-      <nav className="flex-1 p-4 space-y-1 overflow-y-auto custom-scrollbar">
+      <nav className="flex-1 p-4 space-y-1 overflow-y-auto custom-scrollbar pt-[25px] pb-[25px]">
         {menuItems.map((item) => {
           const isActive = location === item.href;
           return (
