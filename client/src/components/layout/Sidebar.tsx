@@ -33,12 +33,8 @@ export function Sidebar() {
 
   return (
     <div className="h-screen w-64 bg-sidebar border-r border-sidebar-border flex flex-col fixed left-0 top-0 z-50">
-      <div className="p-6 border-b border-sidebar-border">
-        <h1 className="text-xl font-bold text-primary flex items-center gap-2">
-          <Box className="h-6 w-6" />
-          TECNOPANO
-        </h1>
-        <p className="text-xs text-muted-foreground mt-1">Gestão 4.0 (Mock)</p>
+      <div className="p-6 border-b border-sidebar-border flex justify-center">
+        <img src="/src/assets/logo.png" alt="Tecnopano" className="w-24 h-auto" />
       </div>
 
       <nav className="flex-1 p-4 space-y-1 overflow-y-auto custom-scrollbar">
@@ -48,13 +44,13 @@ export function Sidebar() {
             <Link key={item.href} href={item.href}>
               <div
                 className={cn(
-                  "flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-md transition-colors cursor-pointer",
+                  "flex items-center gap-3 px-4 py-3 text-sm font-medium rounded-md transition-all cursor-pointer",
                   isActive
-                    ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                    : "text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground"
+                    ? "bg-gradient-to-r from-[#FF073A] to-[#B20028] text-white shadow-md"
+                    : "text-sidebar-foreground hover:bg-gradient-to-r hover:from-[#FF073A] hover:to-[#B20028] hover:text-white"
                 )}
               >
-                <item.icon className={cn("h-5 w-5", isActive ? "text-primary" : "text-muted-foreground")} />
+                <item.icon className={cn("h-5 w-5", isActive ? "text-white" : "text-muted-foreground group-hover:text-white")} />
                 {item.label}
               </div>
             </Link>
