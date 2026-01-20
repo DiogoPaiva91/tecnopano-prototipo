@@ -33,10 +33,9 @@ export function Sidebar() {
 
   return (
     <div className="h-screen w-64 bg-sidebar border-r border-sidebar-border flex flex-col fixed left-0 top-0 z-50">
-      <div className="py-6 border-b border-sidebar-border flex justify-center bg-zinc-950 items-center">
+      <div className="py-6 border-b border-sidebar-border flex justify-center items-center bg-[#2e2e2e]">
         <img src="/src/assets/logo.png" alt="Tecnopano" className="w-40 h-auto" />
       </div>
-
       <nav className="flex-1 p-4 space-y-1 overflow-y-auto custom-scrollbar">
         {menuItems.map((item) => {
           const isActive = location === item.href;
@@ -57,7 +56,6 @@ export function Sidebar() {
           );
         })}
       </nav>
-
       <div className="p-4 border-t border-sidebar-border">
         <button className="flex items-center gap-3 px-4 py-3 w-full text-sm font-medium text-destructive hover:bg-destructive/10 rounded-md transition-colors cursor-pointer">
           <LogOut className="h-5 w-5" />
