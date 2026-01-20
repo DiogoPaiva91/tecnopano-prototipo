@@ -70,8 +70,8 @@
   --popover-foreground: 240 10% 3.9%;
   
   /* Blue Primary (Info/Neutro from specs) */
-  --primary: 221.2 83.2% 53.3%; /* Blue-600 */
-  --primary-foreground: 210 40% 98%;
+  --primary: 348 100% 51%; /* Red #FF073A */
+  --primary-foreground: 0 0% 100%;
   
   --secondary: 240 4.8% 95.9%;
   --secondary-foreground: 240 5.9% 10%;

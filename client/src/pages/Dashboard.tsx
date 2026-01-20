@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 
 const stats = [
-  { title: "Total Coletas", value: 150, icon: Building2, color: "text-blue-600", bgColor: "bg-blue-100" },
+  { title: "Total Coletas", value: 150, icon: Building2, color: "text-primary", bgColor: "bg-red-50" },
   { title: "Em Processamento", value: 120, icon: Activity, color: "text-green-600", bgColor: "bg-green-100" },
   { title: "Pendentes", value: 25, icon: Clock, color: "text-amber-600", bgColor: "bg-amber-100" },
   { title: "Críticas", value: 5, icon: AlertCircle, color: "text-red-600", bgColor: "bg-red-100" },
