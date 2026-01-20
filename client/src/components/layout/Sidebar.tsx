@@ -17,11 +17,12 @@ import {
 
 const menuItems = [
   { icon: LayoutDashboard, label: "Dashboard", href: "/" },
-  { icon: Truck, label: "Entrada Coleta (QR)", href: "/coleta/entrada" },
+  { icon: Truck, label: "Solicitar Coleta", href: "/coleta/solicitacao" },
+  { icon: ArrowDownToLine, label: "Entrada Coleta (QR)", href: "/coleta/entrada" },
   { icon: LayoutDashboard, label: "Galpão Kanban", href: "/galpao" },
   { icon: ClipboardList, label: "Triagem", href: "/separacao" },
   { icon: Factory, label: "Produção", href: "/producao" },
-  { icon: ArrowDownToLine, label: "Entrada Estoque", href: "/estoque/entrada" },
+  { icon: Box, label: "Entrada Estoque", href: "/estoque/entrada" },
   // Keeping original links for context, though we are focusing on the flow above
   { icon: Users, label: "Equipe", href: "/equipe" },
   { icon: Settings, label: "Configurações", href: "/configuracoes" },

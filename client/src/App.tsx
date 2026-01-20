@@ -12,6 +12,7 @@ import Dashboard from "@/pages/Dashboard";
 import Team from "@/pages/Team";
 
 // New Flow Pages
+import SolicitacaoColeta from "@/pages/coleta/SolicitacaoColeta";
 import EntradaColeta from "@/pages/coleta/EntradaColeta";
 import GalpaoPainel from "@/pages/galpao/GalpaoPainel";
 import Separacao from "@/pages/processo/Separacao";
@@ -26,6 +27,7 @@ function Router() {
         <Route path="/equipe" component={Team} />
         
         {/* Tecnopano 4.0 Flow Routes */}
+        <Route path="/coleta/solicitacao" component={SolicitacaoColeta} />
         <Route path="/coleta/entrada" component={EntradaColeta} />
         <Route path="/galpao" component={GalpaoPainel} />
         <Route path="/separacao" component={Separacao} />
