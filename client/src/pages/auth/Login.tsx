@@ -53,7 +53,7 @@ export default function Login() {
       <div className="login-card">
         {/* Logo */}
         <div className="login-logo">
-          <img src="/src/assets/logo.png" alt="Logo" className="w-32 h-auto mb-4" />
+          <img src="/src/assets/logo.png" alt="Logo" className="w-80 h-auto mb-6" />
         </div>
 
         {/* Formulário */}
