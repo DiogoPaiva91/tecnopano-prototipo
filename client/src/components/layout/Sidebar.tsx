@@ -9,17 +9,21 @@ import {
   Settings,
   Box,
   ClipboardList,
-  LogOut
+  LogOut,
+  QrCode,
+  Factory,
+  ArrowDownToLine
 } from "lucide-react";
 
 const menuItems = [
   { icon: LayoutDashboard, label: "Dashboard", href: "/" },
-  { icon: Truck, label: "Coletas", href: "/coletas" },
-  { icon: ClipboardList, label: "Triagem", href: "/triagem" },
-  { icon: Box, label: "Estoque", href: "/estoque" },
-  { icon: Package, label: "Expedição", href: "/expedicao" },
+  { icon: Truck, label: "Entrada Coleta (QR)", href: "/coleta/entrada" },
+  { icon: LayoutDashboard, label: "Galpão Kanban", href: "/galpao" },
+  { icon: ClipboardList, label: "Triagem", href: "/separacao" },
+  { icon: Factory, label: "Produção", href: "/producao" },
+  { icon: ArrowDownToLine, label: "Entrada Estoque", href: "/estoque/entrada" },
+  // Keeping original links for context, though we are focusing on the flow above
   { icon: Users, label: "Equipe", href: "/equipe" },
-  { icon: DollarSign, label: "Financeiro", href: "/financeiro" },
   { icon: Settings, label: "Configurações", href: "/configuracoes" },
 ];
 
@@ -33,10 +37,10 @@ export function Sidebar() {
           <Box className="h-6 w-6" />
           TECNOPANO
         </h1>
-        <p className="text-xs text-muted-foreground mt-1">Gestão Integrada 2.0</p>
+        <p className="text-xs text-muted-foreground mt-1">Gestão 4.0 (Mock)</p>
       </div>
 
-      <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
+      <nav className="flex-1 p-4 space-y-1 overflow-y-auto custom-scrollbar">
         {menuItems.map((item) => {
           const isActive = location === item.href;
           return (

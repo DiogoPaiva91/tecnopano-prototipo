@@ -3,10 +3,20 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { MockFlowProvider } from "@/context/MockFlowContext";
+import { AppLayout } from "@/components/layout/AppLayout";
+
+// Pages
 import NotFound from "@/pages/not-found";
 import Dashboard from "@/pages/Dashboard";
 import Team from "@/pages/Team";
-import { AppLayout } from "@/components/layout/AppLayout";
+
+// New Flow Pages
+import EntradaColeta from "@/pages/coleta/EntradaColeta";
+import GalpaoPainel from "@/pages/galpao/GalpaoPainel";
+import Separacao from "@/pages/processo/Separacao";
+import Producao from "@/pages/processo/Producao";
+import EstoqueEntrada from "@/pages/estoque/EstoqueEntrada";
 
 function Router() {
   return (
@@ -14,9 +24,15 @@ function Router() {
       <Switch>
         <Route path="/" component={Dashboard} />
         <Route path="/equipe" component={Team} />
-        {/* Mock other routes to Dashboard for presentation if needed, or leave as 404/NotFound */}
-        <Route path="/coletas" component={Dashboard} />
-        <Route path="/expedicao" component={Dashboard} />
+        
+        {/* Tecnopano 4.0 Flow Routes */}
+        <Route path="/coleta/entrada" component={EntradaColeta} />
+        <Route path="/galpao" component={GalpaoPainel} />
+        <Route path="/separacao" component={Separacao} />
+        <Route path="/producao" component={Producao} />
+        <Route path="/estoque/entrada" component={EstoqueEntrada} />
+
+        {/* Fallbacks */}
         <Route component={NotFound} />
       </Switch>
     </AppLayout>
@@ -26,10 +42,12 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Router />
-      </TooltipProvider>
+      <MockFlowProvider>
+        <TooltipProvider>
+          <Toaster />
+          <Router />
+        </TooltipProvider>
+      </MockFlowProvider>
     </QueryClientProvider>
   );
 }
