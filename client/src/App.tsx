@@ -12,6 +12,7 @@ import NotFound from "@/pages/not-found";
 import Dashboard from "@/pages/Dashboard";
 import Team from "@/pages/Team";
 import Login from "@/pages/auth/Login";
+import LoginV2 from "@/pages/auth/LoginV2";
 
 // New Flow Pages
 import SolicitacaoColeta from "@/pages/coleta/SolicitacaoColeta";
@@ -40,7 +41,8 @@ function PrivateRoute({ component: Component, ...rest }: any) {
 function Router() {
   return (
     <Switch>
-      <Route path="/login" component={Login} />
+      <Route path="/login" component={LoginV2} />
+      <Route path="/login-old" component={Login} />
       
       {/* Protected Routes */}
       <Route path="/">

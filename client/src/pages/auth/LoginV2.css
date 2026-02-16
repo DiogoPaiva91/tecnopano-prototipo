@@ -1,0 +1,666 @@
+/* ============================================
+   LoginV2 - Inspired by Izai Code (Red Theme)
+   ============================================ */
+
+/* Container Principal - Split Layout */
+.loginv2-container {
+  display: flex !important;
+  min-height: 100vh;
+  width: 100% !important;
+  height: 100vh !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+/* ===== LADO ESQUERDO - Painel Decorativo ===== */
+.loginv2-left {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #0d0d0d 0%, #1a0a0a 50%, #0d0d0d 100%);
+  overflow: hidden;
+}
+
+/* Grid sutil de fundo */
+.loginv2-left::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(255, 7, 58, 0.06) 1px, transparent 1px);
+  background-size: 30px 30px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Glow vermelho de fundo */
+.loginv2-left::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255, 7, 58, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Bolinhas Vermelhas Flutuantes */
+.loginv2-dots-container {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.loginv2-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 71, 87, 0.9), rgba(255, 7, 58, 0.6));
+  box-shadow: 0 0 20px rgba(255, 7, 58, 0.4), 0 0 60px rgba(255, 7, 58, 0.15);
+  animation: floatDot 8s ease-in-out infinite;
+}
+
+.loginv2-dot:nth-child(1) {
+  width: 14px;
+  height: 14px;
+  top: 12%;
+  left: 15%;
+  animation-delay: 0s;
+  animation-duration: 7s;
+}
+
+.loginv2-dot:nth-child(2) {
+  width: 8px;
+  height: 8px;
+  top: 25%;
+  left: 8%;
+  animation-delay: -1.5s;
+  animation-duration: 9s;
+  opacity: 0.7;
+}
+
+.loginv2-dot:nth-child(3) {
+  width: 20px;
+  height: 20px;
+  top: 35%;
+  left: 22%;
+  animation-delay: -3s;
+  animation-duration: 10s;
+}
+
+.loginv2-dot:nth-child(4) {
+  width: 6px;
+  height: 6px;
+  top: 18%;
+  left: 35%;
+  animation-delay: -2s;
+  animation-duration: 6s;
+  opacity: 0.5;
+}
+
+.loginv2-dot:nth-child(5) {
+  width: 12px;
+  height: 12px;
+  top: 55%;
+  left: 12%;
+  animation-delay: -4s;
+  animation-duration: 8s;
+}
+
+.loginv2-dot:nth-child(6) {
+  width: 16px;
+  height: 16px;
+  top: 68%;
+  left: 28%;
+  animation-delay: -1s;
+  animation-duration: 11s;
+}
+
+.loginv2-dot:nth-child(7) {
+  width: 10px;
+  height: 10px;
+  top: 78%;
+  left: 6%;
+  animation-delay: -5s;
+  animation-duration: 7.5s;
+  opacity: 0.6;
+}
+
+.loginv2-dot:nth-child(8) {
+  width: 18px;
+  height: 18px;
+  top: 45%;
+  left: 5%;
+  animation-delay: -2.5s;
+  animation-duration: 9.5s;
+}
+
+.loginv2-dot:nth-child(9) {
+  width: 7px;
+  height: 7px;
+  top: 85%;
+  left: 20%;
+  animation-delay: -3.5s;
+  animation-duration: 6.5s;
+  opacity: 0.8;
+}
+
+.loginv2-dot:nth-child(10) {
+  width: 22px;
+  height: 22px;
+  top: 8%;
+  left: 30%;
+  animation-delay: -6s;
+  animation-duration: 12s;
+  opacity: 0.4;
+}
+
+.loginv2-dot:nth-child(11) {
+  width: 9px;
+  height: 9px;
+  top: 62%;
+  left: 38%;
+  animation-delay: -0.5s;
+  animation-duration: 8.5s;
+  opacity: 0.7;
+}
+
+.loginv2-dot:nth-child(12) {
+  width: 5px;
+  height: 5px;
+  top: 92%;
+  left: 10%;
+  animation-delay: -4.5s;
+  animation-duration: 7s;
+  opacity: 0.5;
+}
+
+@keyframes floatDot {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: var(--dot-opacity, 0.8);
+  }
+  25% {
+    transform: translate(8px, -15px) scale(1.1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-5px, -25px) scale(0.9);
+    opacity: var(--dot-opacity, 0.6);
+  }
+  75% {
+    transform: translate(12px, -10px) scale(1.05);
+    opacity: 0.9;
+  }
+}
+
+/* Conteúdo Central do painel esquerdo */
+.loginv2-left-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 40px;
+}
+
+.loginv2-brand-icon {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 28px;
+  background: linear-gradient(135deg, #FF073A 0%, #B20028 100%);
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 8px 32px rgba(255, 7, 58, 0.4),
+    0 0 80px rgba(255, 7, 58, 0.15);
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow:
+      0 8px 32px rgba(255, 7, 58, 0.4),
+      0 0 80px rgba(255, 7, 58, 0.15);
+  }
+  50% {
+    box-shadow:
+      0 8px 40px rgba(255, 7, 58, 0.6),
+      0 0 120px rgba(255, 7, 58, 0.25);
+  }
+}
+
+.loginv2-brand-title {
+  font-size: 36px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 3px;
+  margin: 0 0 12px;
+  text-transform: uppercase;
+}
+
+.loginv2-brand-title span {
+  background: linear-gradient(135deg, #FF073A, #FF4757);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.loginv2-brand-subtitle {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* Linha decorativa vermelha */
+.loginv2-divider-line {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #FF073A, transparent);
+  margin: 24px auto;
+  border-radius: 2px;
+}
+
+.loginv2-brand-desc {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.35);
+  line-height: 1.7;
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+/* ===== LADO DIREITO - Formulário ===== */
+.loginv2-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background: #111111;
+  position: relative;
+}
+
+/* Borda vermelha sutil na esquerda */
+.loginv2-right::before {
+  content: '';
+  position: absolute;
+  top: 15%;
+  bottom: 15%;
+  left: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(255, 7, 58, 0.3), transparent);
+}
+
+.loginv2-form-wrapper {
+  width: 100%;
+  max-width: 400px;
+  animation: fadeSlideRight 0.7s ease-out;
+}
+
+@keyframes fadeSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Cabeçalho do formulário */
+.loginv2-form-header {
+  margin-bottom: 36px;
+}
+
+.loginv2-form-header h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.loginv2-form-header p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.4);
+  margin: 0;
+}
+
+/* Formulário */
+.loginv2-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Grupo de Input */
+.loginv2-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.loginv2-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.loginv2-label svg {
+  color: #FF073A;
+  width: 15px;
+  height: 15px;
+}
+
+.loginv2-input {
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 15px;
+  font-family: inherit;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+}
+
+.loginv2-input::placeholder {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.loginv2-input:focus {
+  background: rgba(255, 7, 58, 0.04);
+  border-color: rgba(255, 7, 58, 0.5);
+  box-shadow:
+    0 0 0 3px rgba(255, 7, 58, 0.08),
+    0 0 30px rgba(255, 7, 58, 0.08);
+}
+
+.loginv2-input:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Opções extras (lembrar-me, esqueci senha) */
+.loginv2-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.loginv2-remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.loginv2-remember input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.loginv2-remember input[type="checkbox"]:checked {
+  background: #FF073A;
+  border-color: #FF073A;
+}
+
+.loginv2-remember input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.loginv2-remember span {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.loginv2-forgot {
+  font-size: 13px;
+  color: #FF073A;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: none;
+  border: none;
+  font-family: inherit;
+}
+
+.loginv2-forgot:hover {
+  color: #FF4757;
+  text-decoration: underline;
+}
+
+/* Botão de Login */
+.loginv2-btn {
+  position: relative;
+  padding: 16px 24px;
+  background: linear-gradient(135deg, #FF073A 0%, #CC0029 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow:
+    0 4px 20px rgba(255, 7, 58, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.loginv2-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  transition: left 0.6s;
+}
+
+.loginv2-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 30px rgba(255, 7, 58, 0.5),
+    0 0 60px rgba(255, 7, 58, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.loginv2-btn:hover:not(:disabled)::before {
+  left: 100%;
+}
+
+.loginv2-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.loginv2-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Spinner */
+.loginv2-spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Mensagem de Erro */
+.loginv2-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  background: rgba(255, 7, 58, 0.08);
+  border: 1px solid rgba(255, 7, 58, 0.2);
+  border-left: 3px solid #FF073A;
+  border-radius: 10px;
+  color: #FF4757;
+  font-size: 13px;
+  animation: shakeError 0.5s ease-in-out;
+}
+
+@keyframes shakeError {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+/* 2FA Section */
+.loginv2-2fa {
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.loginv2-2fa-methods {
+  display: flex;
+  gap: 12px;
+}
+
+.loginv2-2fa-method {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.25s;
+  text-align: center;
+}
+
+.loginv2-2fa-method.active {
+  border-color: #FF073A;
+  background: rgba(255, 7, 58, 0.1);
+  color: #FF073A;
+  box-shadow: 0 0 20px rgba(255, 7, 58, 0.1);
+}
+
+.loginv2-2fa-method:hover:not(.active) {
+  border-color: rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Footer */
+.loginv2-footer {
+  margin-top: 32px;
+  text-align: center;
+}
+
+.loginv2-footer p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.loginv2-footer svg {
+  color: #FF073A;
+  width: 14px;
+  height: 14px;
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 900px) {
+  .loginv2-container {
+    flex-direction: column;
+  }
+
+  .loginv2-left {
+    flex: none;
+    min-height: 220px;
+    padding: 40px 20px;
+  }
+
+  .loginv2-brand-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    margin-bottom: 16px;
+  }
+
+  .loginv2-brand-title {
+    font-size: 24px;
+  }
+
+  .loginv2-brand-desc {
+    display: none;
+  }
+
+  .loginv2-divider-line {
+    margin: 16px auto;
+  }
+
+  .loginv2-right {
+    padding: 30px 24px;
+  }
+
+  .loginv2-right::before {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .loginv2-form-header h2 {
+    font-size: 22px;
+  }
+
+  .loginv2-options {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+}
