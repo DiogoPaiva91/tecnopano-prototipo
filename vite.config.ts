@@ -35,6 +35,10 @@ export default defineConfig({
       plugins: [],
     },
   },
+  define: {
+    // Expose REPL_ID to the client so Login.tsx can detect Replit environment
+    "import.meta.env.VITE_REPL_ID": JSON.stringify(process.env.REPL_ID || ""),
+  },
   root: path.resolve(import.meta.dirname, "client"),
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),

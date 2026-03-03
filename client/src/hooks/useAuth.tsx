@@ -4,17 +4,19 @@ import { toast } from 'sonner';
 
 interface User {
   id: string;
-  email: string;
-  fullName: string;
-  profile: string;
-  twoFactorEnabled: boolean;
+  username: string;
+  email: string | null;
+  firstName: string | null;
+  lastName: string | null;
+  profileImageUrl: string | null;
 }
 
 interface AuthContextType {
   user: User | null;
   loading: boolean;
-  login: (email: string, password: string, twoFactorCode?: string, twoFactorMethod?: 'sms' | 'app') => Promise<void>;
+  login: () => void;
   logout: () => void;
+  mockLogin: (username: string, password: string) => Promise<void>;
   isAuthenticated: boolean;
 }
 
@@ -23,46 +25,53 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
-  const [location, setLocation] = useLocation();
+  const [, setLocation] = useLocation();
 
+  // Check current session on mount
   useEffect(() => {
-    // Simulate checking session on mount
-    const storedUser = localStorage.getItem('user');
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
-    }
-    setLoading(false);
+    fetch('/api/auth/user', { credentials: 'include' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        setUser(data);
+      })
+      .catch(() => setUser(null))
+      .finally(() => setLoading(false));
   }, []);
 
-  const login = async (email: string, password: string, twoFactorCode?: string, twoFactorMethod?: 'sms' | 'app') => {
-    // Mock login logic
-    if (email === 'admin@tecnopano.com' && password === 'admin') {
-      const mockUser = {
-        id: '1',
-        email: 'admin@tecnopano.com',
-        fullName: 'Administrador',
-        profile: 'admin',
-        twoFactorEnabled: false
-      };
-      
-      setUser(mockUser);
-      localStorage.setItem('user', JSON.stringify(mockUser));
-      setLocation('/');
-      toast.success('Login realizado com sucesso!');
-    } else {
-      throw new Error('Credenciais inválidas');
-    }
+  // Redirect to Replit SSO
+  const login = () => {
+    window.location.href = '/api/login';
   };
 
+  // Server-side logout
   const logout = () => {
-    setUser(null);
-    localStorage.removeItem('user');
-    setLocation('/login');
-    toast.info('Sessão encerrada');
+    window.location.href = '/api/logout';
+  };
+
+  // Dev-only mock login (used when REPL_ID is not set)
+  const mockLogin = async (username: string, password: string) => {
+    const res = await fetch('/api/mock-login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ username, password }),
+    });
+
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      throw new Error(data.message || 'Credenciais inválidas');
+    }
+
+    const data = await res.json();
+    setUser(data);
+    setLocation('/');
+    toast.success('Login realizado com sucesso!');
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout, isAuthenticated: !!user }}>
+    <AuthContext.Provider
+      value={{ user, loading, login, logout, mockLogin, isAuthenticated: !!user }}
+    >
       {children}
     </AuthContext.Provider>
   );

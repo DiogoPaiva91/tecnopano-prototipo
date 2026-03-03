@@ -1,4 +1,4 @@
-import { Bell, Search, User } from "lucide-react";
+import { Bell, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -9,8 +9,22 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useAuth } from "@/hooks/useAuth";
 
 export function Header() {
+  const { user, logout } = useAuth();
+
+  const displayName = user
+    ? [user.firstName, user.lastName].filter(Boolean).join(" ") || user.username
+    : "Usuário";
+
+  const initials = displayName
+    .split(" ")
+    .map((n) => n[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+
   return (
     <header className="h-16 border-b bg-background px-6 flex items-center justify-between sticky top-0 z-10">
       <div className="w-96">
@@ -36,12 +50,18 @@ export function Header() {
           <DropdownMenuTrigger asChild>
             <button className="flex items-center gap-3 hover:bg-accent rounded-full p-1 pl-2 transition-colors focus:outline-none">
               <div className="text-right hidden md:block">
-                <p className="text-sm font-medium leading-none">Admin User</p>
-                <p className="text-xs text-muted-foreground">Super Admin</p>
+                <p className="text-sm font-medium leading-none">{displayName}</p>
+                {user?.email && (
+                  <p className="text-xs text-muted-foreground">{user.email}</p>
+                )}
               </div>
               <Avatar className="h-9 w-9 border border-border">
-                <AvatarImage src="/placeholder-avatar.jpg" alt="@user" />
-                <AvatarFallback className="bg-primary/10 text-primary">AD</AvatarFallback>
+                {user?.profileImageUrl && (
+                  <AvatarImage src={user.profileImageUrl} alt={displayName} />
+                )}
+                <AvatarFallback className="bg-primary/10 text-primary">
+                  {initials}
+                </AvatarFallback>
               </Avatar>
             </button>
           </DropdownMenuTrigger>
@@ -50,9 +70,11 @@ export function Header() {
             <DropdownMenuSeparator />
             <DropdownMenuItem>Perfil</DropdownMenuItem>
             <DropdownMenuItem>Configurações</DropdownMenuItem>
-            <DropdownMenuItem>Atalhos</DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem className="text-destructive focus:text-destructive">
+            <DropdownMenuItem
+              className="text-destructive focus:text-destructive"
+              onClick={logout}
+            >
               Sair
             </DropdownMenuItem>
           </DropdownMenuContent>
